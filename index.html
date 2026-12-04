@@ -96,6 +96,7 @@ p, ul { margin: 0; }
 }
 .shot { position: absolute; inset: 0; background: #fff; color: #1E2024; }
 .shot > img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.shot > video { display: block; width: 100%; height: 100%; object-fit: contain; background: #8c78f4; }
 
 /* instagram and youtube screens, drawn from real pictures */
 .app { display: flex; flex-direction: column; height: 100%; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; line-height: 1.3; }
@@ -271,7 +272,7 @@ p, ul { margin: 0; }
       <li><b>Snowflake</b>, data engineer, 2020 to 2023</li>
       <li><b>Rated Gold</b>, Kanz AI hackathon 2026</li>
     </ul>
-    <p class="card-foot">Pune, India · page updated <time datetime="2026-11-16">16 November 2026</time></p>
+    <p class="card-foot">Pune, India · page updated <time datetime="2026-12-04">4 December 2026</time></p>
   </aside>
 </section>
 
@@ -313,7 +314,7 @@ p, ul { margin: 0; }
     <article class="stop">
       <h3>The cats looking for homes</h3>
       <p>Every cat here is real. Rescuers send photos and details on Instagram, the AI turns them into this page, and I decide which cats go up.</p>
-      <p class="fact">On 12 November 2026: 34 cats looking for a home, 34 gone home.</p>
+      <p class="fact">On 12 November 2026: 34 cats looking for a home.</p>
       <p class="go"><a href="https://catadoption.in/adoptable.html?utm_source=odas&amp;utm_medium=profile&amp;utm_campaign=catadoption">Open the page</a></p>
       <div class="phone"><div class="shot"><img src="assets/site-board.jpg" alt="The cats looking for homes page on a phone, with photos of kittens." loading="lazy"></div></div>
     </article>
@@ -367,6 +368,13 @@ p, ul { margin: 0; }
       <p>Things I use for my own cats. The links earn me a small commission, and the page says so. Adoption itself never earns money.</p>
       <p class="go"><a href="https://catadoption.in/shop.html?utm_source=odas&amp;utm_medium=profile&amp;utm_campaign=catadoption">Open the shop</a></p>
       <div class="phone"><div class="shot"><img src="assets/site-shop.jpg" alt="The shop page on a phone: two bags of cat litter with short notes on each." loading="lazy"></div></div>
+    </article>
+
+    <article class="stop">
+      <h3>The cats that went home</h3>
+      <p>A short video for Instagram, made with AI from the cats page's own photos. Each tile is a card that closed with a home, some with more than one cat on it.</p>
+      <p class="fact">From 20 August, when the page opened, to 4 December 2026: 74 cats gone home.</p>
+      <div class="phone"><div class="shot"><video src="assets/gone-home.mp4" poster="assets/gone-home.jpg" muted playsinline preload="none" aria-label="A wall of 48 cat photos, each marked HOME, filling in one by one, ending on the words: since August, from our website board, 74 cats went home."></video></div></div>
     </article>
 
   </div>
@@ -493,6 +501,22 @@ p, ul { margin: 0; }
   var dots = document.getElementById('dots');
   if (dots) { for (var i = 0; i < 37; i++) { var d = document.createElement('i'); if (i < 30) d.className = 'hit'; dots.appendChild(d); } }
 
+  /* The went-home clip plays once when its phone is in view, and again if it comes back after ending.
+     Reduced motion: it never plays, and the poster already shows the 74. */
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function playOnce(v) {
+    if (calm) return;
+    v.muted = true;
+    if (v.ended) v.currentTime = 0;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) playOnce(e.target); else e.target.pause(); });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(document.querySelectorAll('.stop video'), function (v) { vio.observe(v); });
+  }
+
   var stage = document.getElementById('stage-phone');
   var stops = Array.prototype.slice.call(document.querySelectorAll('.stop'));
   if (!stage || !stops.length || !('IntersectionObserver' in window)) return;
@@ -508,7 +532,11 @@ p, ul { margin: 0; }
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       var n = stops.indexOf(e.target);
-      shots.forEach(function (sh, k) { sh.classList.toggle('on', k === n); });
+      shots.forEach(function (sh, k) {
+        sh.classList.toggle('on', k === n);
+        var v = sh.querySelector('video');
+        if (v) { if (k === n) playOnce(v); else v.pause(); }
+      });
     });
   }, { rootMargin: '-45% 0px -45% 0px' });
   stops.forEach(function (s) { io.observe(s); });
