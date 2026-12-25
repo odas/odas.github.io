@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://odas.github.io/photo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-
+/* claims page */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -23,10 +23,10 @@
   --ink:      #1E2024;
   --ink-soft: #5E6167;
   --rule:     #D8D4CA;
-  --cab-1:    #2D5B8E;   
-  --cab-2:    #B4472E;   
-  --cab-3:    #5B7A3A;   
-  --cab-4:    #7A4A72;   
+  --cab-1:    #2D5B8E;   /* blue — links, primary accent */
+  --cab-2:    #B4472E;   /* red — one emphasis, used sparingly */
+  --cab-3:    #5B7A3A;   /* green */
+  --cab-4:    #7A4A72;   /* plum */
   --f-body:  "Iowan Old Style", Charter, Palatino, "Palatino Linotype", Georgia, serif;
   --f-plate: Futura, "Avenir Next Condensed", "Century Gothic", "Trebuchet MS", sans-serif;
   --f-mono:  "SF Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -45,7 +45,7 @@ strong { font-weight: 600; }
 
 .page { max-width: 740px; margin: 0 auto; padding: 0 1.25rem 4rem; }
 
-
+/* plates: the small uppercase labels that structure the page */
 .plate {
   font-family: var(--f-plate); font-size: 0.72rem; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--ink-soft); font-weight: 500;
@@ -53,7 +53,7 @@ strong { font-weight: 600; }
 .section { padding: 2.6rem 0 0; }
 .section > .plate { margin-bottom: 0.5rem; }
 
-
+/* ── TOP BAR ── */
 .topbar {
   display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
   gap: 0.5rem 1rem; padding: 1.1rem 0 0.9rem; border-bottom: 1px solid var(--rule);
@@ -64,7 +64,7 @@ strong { font-weight: 600; }
 .topbar-links a { font-family: var(--f-plate); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
 .topbar-links a:hover { color: var(--cab-1); text-decoration: none; }
 
-
+/* ── HERO ── */
 .hero { display: flex; gap: 1.6rem; align-items: flex-start; padding: 2.4rem 0 0; }
 .hero-photo img {
   width: 132px; height: 132px; border-radius: 50%; object-fit: cover;
@@ -88,7 +88,7 @@ strong { font-weight: 600; }
 .btn:hover { text-decoration: none; opacity: 0.9; }
 .hero-email { font-family: var(--f-mono); font-size: 0.8rem; color: var(--ink-soft); }
 
-
+/* proof table: claim, evidence, link */
 .proof { border-top: 1px solid var(--rule); }
 .proof-row {
   display: grid; grid-template-columns: 10.5rem 1fr 8.5rem; gap: 1.2rem;
@@ -101,7 +101,7 @@ strong { font-weight: 600; }
 .proof-links a::after { content: " ↗"; color: var(--ink-soft); }
 .proof-links a[href^="#"]::after { content: " ↓"; }
 
-
+/* ── NOËTONE ── */
 .video-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 1rem; margin-bottom: 0.7rem; }
 .video-badge { font-family: var(--f-plate); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink-soft); }
 .video-wrap { aspect-ratio: 16 / 9; width: 100%; background: var(--ink); border-radius: 4px; overflow: hidden; border: 1px solid var(--rule); }
@@ -115,7 +115,7 @@ strong { font-weight: 600; }
 .stat span { font-size: 0.82rem; color: var(--ink-soft); }
 .video-caption { margin-top: 0.9rem; font-size: 0.95rem; color: var(--ink-soft); font-style: italic; }
 
-
+/* the catadoption block keeps its own colours, namespaced to .cad */
 .cad {
   --peri:#8c78f4; --yellow:#f0c840; --sage:#74ac84;
   --sky:#94d0e4;  --butter:#f8f8a8; --cad-ink:#141118;
@@ -129,7 +129,8 @@ strong { font-weight: 600; }
 .cad-head h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 600; line-height: 1.22; color: #fff; }
 .cad-body { padding: 1.3rem 1.35rem 1.4rem; }
 .cad-lede { font-size: 0.93rem; color: var(--ink-soft); margin-bottom: 1.2rem; }
-
+/* the idea graph — HTML/CSS, not SVG, on purpose: it stays legible and selectable
+   at 360px, which an SVG of this width would not. */
 .cad-graph { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.4rem; margin-bottom: 0.5rem; }
 .cad-node { flex: 1 1 128px; min-width: 118px; border: 1px solid var(--rule); border-top: 3px solid var(--sky); border-radius: 5px; padding: 0.6rem 0.65rem; background: #FCFBF9; }
 .cad-node b { display: block; font-size: 0.78rem; font-weight: 600; color: var(--cad-ink); line-height: 1.3; margin-bottom: 0.2rem; }
@@ -137,7 +138,8 @@ strong { font-weight: 600; }
 .cad-node--store { border-top-color: var(--sage); }
 .cad-node--ai    { border-top-color: var(--peri); }
 .cad-node--out   { border-top-color: var(--sage); }
-
+/* The human gate is the point of the whole diagram, so it is the one node that
+   carries a fill rather than just an edge. */
 .cad-node--gate { border-top-color: var(--yellow); background: var(--butter); border-color: rgba(240,200,64,0.55); }
 .cad-arrow { align-self: center; color: var(--peri); font-size: 0.85rem; flex: 0 0 auto; padding: 0 0.05rem; }
 .cad-gatenote { font-size: 0.8rem; color: var(--ink-soft); background: #FCFBF9; border-left: 3px solid var(--yellow); padding: 0.6rem 0.8rem; border-radius: 0 4px 4px 0; margin: 0.9rem 0 1.1rem; }
@@ -150,7 +152,7 @@ strong { font-weight: 600; }
 .cad-built { font-size: 0.72rem; color: var(--cad-muted); margin-top: 0.9rem; }
 .cad-built b { color: var(--ink-soft); font-weight: 500; }
 
-
+/* ── THINGS I'VE BUILT ── */
 .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; }
 .tool { border: 1px solid var(--rule); border-radius: 4px; padding: 0.95rem 1rem 1rem; background: #fff; display: flex; flex-direction: column; }
 .tool-tag { font-family: var(--f-plate); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.3rem; }
@@ -161,7 +163,7 @@ strong { font-weight: 600; }
 .building-next { margin-top: 0.9rem; font-size: 0.9rem; color: var(--ink-soft); }
 .building-next .plate { margin-right: 0.4rem; }
 
-
+/* ── BACKGROUND ── */
 .timeline { border-top: 1px solid var(--rule); }
 .tl { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
 .tl-year { font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-soft); padding-top: 0.25rem; }
@@ -171,7 +173,7 @@ strong { font-weight: 600; }
 .elsewhere { margin-top: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; }
 .elsewhere .plate { margin-bottom: 0.2rem; }
 
-
+/* ── CONTACT + FOOTER ── */
 .contact { margin-top: 3rem; padding: 1.5rem 0 0; border-top: 2px solid var(--ink); }
 .contact h2 { font-family: var(--f-plate); font-weight: 500; font-size: 1.15rem; letter-spacing: 0.03em; margin-bottom: 0.4rem; }
 .contact p { color: var(--ink-soft); max-width: 36em; }
@@ -187,7 +189,9 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
   .tl { grid-template-columns: 1fr; gap: 0.1rem; }
 }
 @media (min-width: 35rem) and (max-height: 30rem) { .video-wrap { max-width: calc((100svh - 2rem) * 16 / 9); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
@@ -236,7 +240,7 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
         <div class="proof-links">
           <a href="#noetone">Demo video</a>
           <a href="https://github.com/odas/noetone-batch" target="_blank" rel="noopener">Repo</a>
-          <a href="https://try.ka.nz/ai/orpitadas" target="_blank" rel="noopener">Kanz GOLD</a>
+          <a href="https://ka.nz/ai/orpitadas" target="_blank" rel="noopener">Kanz GOLD</a>
         </div>
       </div>
 
@@ -290,7 +294,7 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
     </div>
     <p class="video-cred">
       <span class="gold">Gold</span>
-      Independently assessed on the <a href="https://try.ka.nz/ai/orpitadas" target="_blank" rel="noopener">Kanz AI Portfolio</a>
+      Independently assessed on the <a href="https://ka.nz/ai/orpitadas" target="_blank" rel="noopener">Kanz AI Portfolio</a>
       — certificate KANZ-ADV-1601. <em>“Resilient AI Pipeline: turning scans and handwriting into audiobooks.”</em>
     </p>
     <p class="video-what"><strong>What that means:</strong> awarded from
@@ -453,8 +457,8 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
     <div class="elsewhere">
       <p class="plate">Elsewhere</p>
       <a href="https://www.linkedin.com/feed/update/urn:li:activity:6950686148881002496/" target="_blank" rel="noopener">Speaker, <em>Automate SOX, Internal Controls Monitoring &amp; Audits with Snowflake</em> — IIA San Jose Chapter webinar &rarr;</a>
-      <a href="https://www.linkedin.com/pulse/you-already-have-what-takes-build-ai-orpita-das-rf4nc/" target="_blank" rel="noopener">Article: “You already have what it takes to build AI” &rarr;</a>
-      <a href="https://try.ka.nz/ai/orpitadas" target="_blank" rel="noopener">Kanz AI Portfolio — Noëtone, rated Gold &rarr;</a>
+      <a href="https://www.linkedin.com/pulse/you-already-have-what-takes-build-ai-orpita-das-rf4nc/" target="_blank" rel="noopener">Article: “You already have what it takes to build with AI” &rarr;</a>
+      <a href="https://ka.nz/ai/orpitadas" target="_blank" rel="noopener">Kanz AI Portfolio — Noëtone, rated Gold &rarr;</a>
       <a href="https://linkedin.com/in/orpitadas" target="_blank" rel="noopener">LinkedIn &rarr;</a>
     </div>
   </section>

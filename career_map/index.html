@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <style>
-
+/* career map: styles. The data is career.json (generated, not hand-edited); the renderer is map.js. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -75,7 +75,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 body.view-map { height: 100%; overflow: hidden; }
-body.view-map.short { overflow-y: auto; overflow-x: hidden; }   
+body.view-map.short { overflow-y: auto; overflow-x: hidden; }   /* short landscape window: the canvas is 760px tall and the page scrolls */
 body.view-plain { overflow-x: hidden; }
 a { color: var(--cab-1); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: .15em; }
@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .plate { font-family: var(--f-plate); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
 :focus-visible { outline: 1.5px solid var(--cab-1); outline-offset: 2px; }
 
-
+/* ── TOP BAR — both views ── */
 #top {
   position: fixed; top: 0; left: 0; right: 0; z-index: 30;
   display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap;
@@ -114,7 +114,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   max-width: calc(100vw - 2rem);
 }
 
-
+/* ── MAP VIEW ── */
 #stage { position: fixed; inset: 0; z-index: 1; display: none;
   background:
     radial-gradient(900px 600px at 18% 12%, var(--paper-2), transparent 62%),
@@ -155,12 +155,12 @@ body.view-map #legend { display: flex; }
   #top { padding: .5rem .8rem; flex-wrap: nowrap; }
   #top .who { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .85rem; }
   #top nav { display: none; }
-  #top #qbtn { display: none; }            
+  #top #qbtn { display: none; }            /* the plain footer and the map legend both carry Questions */
   #hints { display: none; }
-  .nyears { display: none; }               
+  .nyears { display: none; }               /* dates live in the panel and the timeline on a phone */
 }
 
-
+/* node visuals — colour rides on currentColor so light/dark is free */
 .hypha { fill: none; stroke: currentColor; stroke-linecap: round; opacity: .38; }
 .origin-hypha { fill: none; stroke: currentColor; stroke-linecap: round; opacity: .3; }
 .throughline { fill: none; stroke: currentColor; stroke-dasharray: 3 7; opacity: .42; stroke-linecap: round; }
@@ -176,7 +176,7 @@ body.view-map #legend { display: flex; }
   font-family: var(--f-plate); font-weight: 500; fill: var(--ink);
   paint-order: stroke; stroke: var(--halo); stroke-width: 3px; text-anchor: middle; pointer-events: none;
 }
-body.short .nyears { display: none; }   
+body.short .nyears { display: none; }   /* short landscape windows: dates move to the panel */
 .nyears { font-family: var(--f-mono); fill: var(--ink-soft); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: var(--halo); stroke-width: 3px; }
 .tlmode .node { opacity: .14; transition: opacity .25s; }
 .tlmode .node.lit { opacity: 1; }
@@ -187,7 +187,7 @@ body.short .nyears { display: none; }
 .origin-dot { fill: var(--paper-2); stroke: var(--ink-soft); }
 .spore { fill: var(--ink-soft); opacity: .12; }
 
-
+/* ── PANEL — both views ── */
 #panel {
   position: fixed; top: 74px; right: 24px; width: var(--panel-w); max-width: calc(100vw - 48px);
   max-height: calc(100vh - 170px); z-index: 40;
@@ -228,7 +228,7 @@ body.short .nyears { display: none; }
   #panel { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
 }
 
-
+/* ── QUESTION INDEX ── */
 #qindex { position: fixed; inset: 0; z-index: 50; background: var(--panel-bg); display: none; overflow-y: auto; padding: 4rem 1rem 3rem; }
 #qindex.open { display: block; }
 #qindex .wrap { max-width: 640px; margin: 0 auto; }
@@ -241,7 +241,7 @@ body.short .nyears { display: none; }
 #qindex .arch button .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 #qindex .closebtn { position: fixed; top: .8rem; right: 1rem; background: var(--paper); border: 1px solid var(--rule); color: var(--ink-soft); width: 32px; height: 32px; border-radius: 50%; }
 
-
+/* ── PLAIN VIEW ── */
 #plain { display: none; }
 body.view-plain #plain { display: block; }
 .page { max-width: 740px; margin: 0 auto; padding: 5.2rem 16px 4rem; }
@@ -293,7 +293,9 @@ body.view-plain #plain { display: block; }
 @media (prefers-reduced-motion: reduce) {
   #panel, .node .cap, .node .ring, .tlmode .node, .tlmode .hypha, .tlmode .origin-hypha, .tlmode .throughline { transition: none !important; }
 }
+.node:focus-visible .ring { opacity: .9; }
 </style>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
 </head>
 <body class="view-map">
 

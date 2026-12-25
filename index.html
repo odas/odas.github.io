@@ -42,7 +42,7 @@ h1, h2, h3 { font-family: var(--f-plate); font-weight: 500; line-height: 1.12; m
 p, ul { margin: 0; }
 .wrap { max-width: 72rem; margin-left: auto; margin-right: auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 
-
+/* top bar */
 .bar { align-items: center !important; }
 .bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline;
   justify-content: space-between; padding-top: 1.25rem; padding-bottom: 1.25rem; }
@@ -50,14 +50,14 @@ p, ul { margin: 0; }
 .bar-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-family: var(--f-plate); font-size: 0.95rem; }
 .bar-links a { color: var(--ink); }
 
-
+/* opening */
 .open { display: grid; gap: 2.25rem; align-items: center; padding-top: clamp(1rem, 4vw, 3rem); padding-bottom: clamp(2rem, 5vw, 3.5rem); }
 .open h1 { font-size: clamp(2.9rem, 8vw, 5.4rem); letter-spacing: -0.01em; }
 .open-role { font-family: var(--f-plate); font-size: clamp(1.15rem, 2.2vw, 1.4rem); margin-top: 0.9rem; }
 .open-line { font-size: clamp(1.15rem, 2.1vw, 1.4rem); line-height: 1.45; margin-top: 1rem; max-width: 26em; }
 @media (min-width: 56rem) { .open { grid-template-columns: 1.25fr 1fr; gap: 4rem; } }
 
-
+/* the card */
 .card {
   background: var(--card); color: var(--ink);
   border: 1.5px solid var(--ink); border-left: 14px solid var(--cab-4);
@@ -71,7 +71,7 @@ p, ul { margin: 0; }
 .card li b { font-family: var(--f-plate); font-weight: 500; font-size: 1.08rem; }
 .card-foot { margin-top: 0.8rem; font-size: 0.92rem; color: var(--ink-soft); }
 
-
+/* two doors */
 .doors { display: grid; gap: 1.5rem; padding-bottom: clamp(2.5rem, 6vw, 4rem); }
 .door { border-top: 1.5px solid var(--ink); padding-top: 1rem; }
 .door h2 { font-size: 1.35rem; }
@@ -79,7 +79,7 @@ p, ul { margin: 0; }
 .door .go { margin-top: 0.6rem; font-family: var(--f-plate); font-size: 1.05rem; }
 @media (min-width: 44rem) { .doors { grid-template-columns: 1fr 1fr; gap: 3rem; } }
 
-
+/* the walk */
 .walk-head { background: var(--paper-2); padding-top: 2.5rem; padding-bottom: 2rem; }
 .walk-head h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); max-width: 16em; }
 .walk-head p { margin-top: 0.9rem; max-width: 34em; }
@@ -89,7 +89,7 @@ p, ul { margin: 0; }
 .stop .fact { font-family: var(--f-plate); font-size: 1rem; color: var(--ink-soft); }
 .stop .go { font-family: var(--f-plate); font-size: 1.02rem; }
 
-
+/* phone */
 .phone {
   aspect-ratio: 1 / 2; border: 9px solid var(--ink); border-radius: 2.4rem;
   background: var(--paper-2); overflow: hidden; position: relative;
@@ -98,7 +98,7 @@ p, ul { margin: 0; }
 .shot > img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .shot > video { display: block; width: 100%; height: 100%; object-fit: contain; background: #8c78f4; }
 
-
+/* instagram and youtube screens, drawn from real pictures */
 .app { display: flex; flex-direction: column; height: 100%; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; line-height: 1.3; }
 .app-top { display: flex; align-items: center; gap: 0.7rem; padding: 0.9rem 0.8rem 0.8rem; }
 .app-top img { width: 2.9rem; height: 2.9rem; border-radius: 50%; object-fit: cover; }
@@ -133,7 +133,7 @@ p, ul { margin: 0; }
   .stage .shot.on { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .stage .shot { transition: none; } }
-
+/* a phone held sideways: the whole picture fits the screen, with its words beside it */
 @media (min-width: 35rem) and (max-height: 30rem) {
   .phone { --w: calc(50svh - 0.75rem); }
   .phone .app { zoom: 0.45; }
@@ -145,7 +145,7 @@ p, ul { margin: 0; }
   .stop .phone { position: absolute; left: 0; top: 0; width: var(--w); margin: 0; }
 }
 
-
+/* behind the pages */
 .behind { border-top: 1.5px solid var(--ink); padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); display: grid; gap: 2.5rem; align-items: center; }
 .behind h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
 .behind p { margin-top: 0.9rem; max-width: 31em; }
@@ -163,7 +163,7 @@ p, ul { margin: 0; }
 .score p { font-family: var(--f-body); font-size: 0.92rem; margin-top: 0.6rem; color: var(--ink-soft); }
 @media (min-width: 56rem) { .behind { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
 
-
+/* noetone */
 .also { background: var(--paper-2); padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
 .also-grid { display: grid; gap: 2rem; align-items: center; }
 .also h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
@@ -173,7 +173,7 @@ p, ul { margin: 0; }
 @media (min-width: 56rem) { .also-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 @media (min-width: 35rem) and (max-height: 30rem) { .also video { width: min(100%, calc((100svh - 2rem) * 16 / 9)); } }
 
-
+/* closing */
 .close { padding-top: clamp(3rem, 7vw, 5rem); padding-bottom: 2.5rem; }
 .close h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
 .close p { margin-top: 0.9rem; max-width: 32em; }
@@ -184,7 +184,7 @@ p, ul { margin: 0; }
 .btn:hover { background: var(--cab-1); border-color: var(--cab-1); color: #fff; }
 .reach { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-family: var(--f-plate);
   display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
-
+/* write to me: tap answers that become an email (no phone number, no form endpoint) */
 .ask { margin-top: 2.25rem; padding: 1.4rem 1.4rem 1.6rem; background: var(--card); border: 1.5px solid var(--ink); border-left: 14px solid var(--cab-1); max-width: 40rem; }
 .ask h3 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); }
 .close .ask-sub { margin-top: 0.4rem; font-size: 0.98rem; color: var(--ink-soft); }
@@ -207,24 +207,24 @@ p, ul { margin: 0; }
 .close .ask-thanks { margin-top: 1rem; font-size: 0.98rem; }
 .foot { color: var(--ink-soft); font-size: 0.9rem; padding-top: 1rem; padding-bottom: 3rem; }
 
-
+/* the od* mark: brand/od-mark.svg, drawn as shapes so it looks the same on every device */
 .bar-name { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); }
 .bar-name img { height: 2.1rem; width: auto; }
 .bar-name span { display: flex; flex-direction: column; line-height: 1.15; font-family: var(--f-plate); font-size: 0.98rem; letter-spacing: 0.06em; }
 .bar-tag { font-size: 0.72rem; letter-spacing: 0.16em; color: var(--ink-soft); }
 
-
+/* card I, front line: code in monospace, the prose line in italic */
 .card-line { margin-top: 1rem; font-size: clamp(1.15rem, 2.1vw, 1.4rem); line-height: 1.45; }
 .card-line code { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 0.86em; }
 .card-line em { display: block; }
 
-
+/* the card's four drawers are now labels over the sections that show them */
 .kicker { display: inline-block; font-family: var(--f-plate); font-size: 0.8rem; letter-spacing: 0.16em;
   color: var(--k); border-left: 10px solid var(--k); padding-left: 0.6rem; margin-bottom: 0.8rem; }
 .k-cloud { --k: var(--cab-1); } .k-ai { --k: var(--cab-2); } .k-cats { --k: var(--cab-3); } .k-context { --k: var(--cab-4); }
 .drawer { font-style: italic; color: var(--ink-soft); margin-top: 0.35rem; }
 
-
+/* how the work runs: two rows, each words beside a picture */
 .behind .fact { font-family: var(--f-plate); font-size: 1rem; color: var(--ink-soft); }
 .behind h3 { font-size: clamp(1.45rem, 3vw, 2rem); }
 .stack { font-family: var(--f-plate); max-width: 23rem; width: 100%; justify-self: center; }
@@ -234,7 +234,7 @@ p, ul { margin: 0; }
   border-left: 8px solid var(--cab-4); }
 .stack li small { display: block; font-family: var(--f-body); font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.15rem; }
 
-
+/* the path so far: research, systems, AI */
 .path { padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: clamp(1rem, 3vw, 2rem); }
 .path h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); max-width: 16em; }
 .path > p { margin-top: 0.9rem; max-width: 32em; }
@@ -247,7 +247,7 @@ p, ul { margin: 0; }
 .path .go { margin-top: 1.4rem; font-family: var(--f-plate); }
 @media (min-width: 56rem) { .path ol { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
 
-
+/* phone, upright or sideways: the credentials card sits higher and smaller, so it shows on the first screen */
 @media (max-width: 43.99rem), (max-height: 30rem) {
   .open { gap: 1.6rem; padding-top: 0.5rem; }
   .card { transform: rotate(-1.2deg); padding: 1rem 1.1rem 0.9rem; box-shadow: 6px 6px 0 var(--ink); border-left-width: 10px; }
@@ -261,7 +261,7 @@ p, ul { margin: 0; }
 <body>
 
 <header class="wrap bar">
-  <a class="bar-name" href="./"><img src="brand/od-mark.svg" alt="od"><span>ORPITA DAS <span class="bar-tag">RESEARCH · SYSTEMS · AI</span></span></a>
+  <a class="bar-name" href="./"><img src="brand/od-mark.svg" alt="od" width="54" height="34"><span>ORPITA DAS <span class="bar-tag">RESEARCH · SYSTEMS · AI</span></span></a>
   <nav class="bar-links" aria-label="Résumé and email">
     <a href="https://odas.github.io/Orpita_Das_Resume.pdf">Résumé</a>
     <a href="mailto:orpita.d@gmail.com">Email</a>
@@ -514,7 +514,8 @@ p, ul { margin: 0; }
   var dots = document.getElementById('dots');
   if (dots) { for (var i = 0; i < 37; i++) { var d = document.createElement('i'); if (i < 30) d.className = 'hit'; dots.appendChild(d); } }
 
-  
+  /* The went-home clip plays once when its phone is in view, and again if it comes back after ending.
+     Reduced motion: it never plays, and the poster already shows the 74. */
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function playOnce(v) {
     if (calm) return;
@@ -555,7 +556,9 @@ p, ul { margin: 0; }
 })();
 </script>
 <script>
-
+/* Write to me: each tap is counted anonymously (GoatCounter event, no personal data) and
+   the answers are written into a mailto. Why: catadoption's prefilled WhatsApp message cut
+   friction; here the phone number stays private and a mailto leaves bots nothing to submit. */
 (function () {
   var box = document.getElementById('ask'); if (!box) return;
   var send = document.getElementById('ask-send'), thanks = document.getElementById('ask-thanks');
