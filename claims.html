@@ -186,13 +186,13 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
   .proof-links { flex-direction: row; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
   .tl { grid-template-columns: 1fr; gap: 0.1rem; }
 }
+@media (min-width: 35rem) and (max-height: 30rem) { .video-wrap { max-width: calc((100svh - 2rem) * 16 / 9); } }
 </style>
 </head>
 <body>
 
 <div class="page">
 
-  
   <div class="topbar">
     <span class="topbar-name">Orpita Das <span>· Data Engineer</span></span>
     <nav class="topbar-links">
@@ -204,7 +204,6 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
     </nav>
   </div>
 
-  
   <section class="hero">
     <div class="hero-photo"><img src="photo.jpg" alt="Orpita Das"></div>
     <div>
@@ -219,7 +218,6 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
         <span class="cred">Pune</span>
       </div>
       <div class="hero-actions">
-        
         <a href="Orpita_Das_Resume.pdf" target="_blank" class="btn btn--primary">Download résumé</a>
         <a href="https://github.com/odas" target="_blank" rel="noopener" class="btn">GitHub</a>
         <a href="https://linkedin.com/in/orpitadas" target="_blank" rel="noopener" class="btn">LinkedIn</a>
@@ -228,7 +226,6 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
     </div>
   </section>
 
-  
   <section class="section" id="proof">
     <p class="plate">What I'm good at, and where to check</p>
     <div class="proof">
@@ -281,15 +278,13 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
     </div>
   </section>
 
-  
   <section class="section" id="noetone">
     <div class="video-header">
       <p class="plate">Noëtone — see it working</p>
       <span class="video-badge">Built in 3 days · hardened over months of daily use</span>
     </div>
-    
     <div class="video-wrap">
-      <video src="https://oclvdlvvdrtebkapjdek.supabase.co/functions/v1/media-proxy/orpita-das-1784607161771/demo-video-1784607161775.mp4"
+      <video src="https://fiouuagqjfsvxrbkaiaq.supabase.co/functions/v1/media-proxy/orpita-das-1784607161771/demo-video-1784607161775.mp4"
              controls playsinline preload="metadata"
              style="width:100%;height:100%;object-fit:cover;background:#1E2024;"></video>
     </div>
@@ -298,7 +293,6 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
       Independently assessed on the <a href="https://try.ka.nz/ai/orpitadas" target="_blank" rel="noopener">Kanz AI Portfolio</a>
       — certificate KANZ-ADV-1601. <em>“Resilient AI Pipeline: turning scans and handwriting into audiobooks.”</em>
     </p>
-    
     <p class="video-what"><strong>What that means:</strong> awarded from
     <strong>3,500 submissions</strong> to the July 2026 Kanz hackathon, judged on
     originality (20%), technical depth (30%), impact (30%) and presentation (20%) —
@@ -311,7 +305,6 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
     <p class="video-caption">Built solo. Architecture and priorities mine, implementation AI-accelerated. The OCR prompt is a config parameter: other readers narrate a chart's broken axis labels; this one says “the chart shows a declining trend”, because the prompt told it to.</p>
   </section>
 
-  
   <section class="section" id="catadoption">
     <p class="plate">catadoption_pune — the pipeline behind the board</p>
     <div class="cad">
@@ -345,8 +338,8 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
         shouldn't have; the gate is what came out of that.</p>
 
         <div class="cad-nums">
-          <div class="cad-num"><b>~24,000</b><span>messages ingested</span></div>
-          <div class="cad-num"><b>~2,450</b><span>conversations</span></div>
+          <div class="cad-num"><b>~27,900</b><span>messages ingested</span></div>
+          <div class="cad-num"><b>~3,050</b><span>conversations</span></div>
           <div class="cad-num"><b>3 years</b><span>rebuilt from scratch in seconds</span></div>
         </div>
 
@@ -357,7 +350,6 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
     </div>
   </section>
 
-  
   <section class="section" id="work">
     <p class="plate">Things I've built</p>
     <div class="tools">
@@ -365,7 +357,7 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
       <div class="tool">
         <p class="tool-tag">Receipts to a ledger</p>
         <p class="tool-name">mindful-spend</p>
-        <p class="tool-desc">Turn a payment screenshot into a categorised expense, with a dashboard over the result. Your spending data never leaves your machine.</p>
+        <p class="tool-desc">Turn a payment screenshot into a categorised expense, with a dashboard over the result.</p>
         <p class="tool-stack">Flask · Gemini Vision · Plotly · CSV</p>
         <a href="https://github.com/odas/mindful-spend" class="tool-link" target="_blank" rel="noopener">github.com/odas/mindful-spend ↗</a>
       </div>
@@ -390,7 +382,6 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
     <p class="building-next"><span class="plate">Building next</span> 🧬 NCBI Taxonomy Explorer — ask “which genus has the most species named after people?” in plain English, over the public taxonomy database.</p>
   </section>
 
-  
   <section class="section" id="background">
     <p class="plate">Background</p>
     <div class="timeline">
@@ -454,13 +445,11 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
         <div>
           <p class="tl-role">M.Sc., Plant Molecular Biology — UBC (degree conferred in Botany) · B.Tech, Biotechnology — NIT Warangal</p>
           <p class="tl-org">SnowPro Core, Snowflake, 2023–2025</p>
-          
         </div>
       </div>
 
     </div>
 
-    
     <div class="elsewhere">
       <p class="plate">Elsewhere</p>
       <a href="https://www.linkedin.com/feed/update/urn:li:activity:6950686148881002496/" target="_blank" rel="noopener">Speaker, <em>Automate SOX, Internal Controls Monitoring &amp; Audits with Snowflake</em> — IIA San Jose Chapter webinar &rarr;</a>
@@ -470,7 +459,6 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
     </div>
   </section>
 
-  
   <div class="contact">
     <h2>Hiring for a data or AI-tooling role?</h2>
     <p>The résumé is the short version and the repos are the long one. I'm in Pune, open to Bengaluru, and I answer email.</p>
@@ -491,7 +479,6 @@ footer .links { display: flex; gap: 1rem; flex-wrap: wrap; }
   </footer>
 
 </div>
-
 
 <script defer src="analytics.js"></script>
 </body>

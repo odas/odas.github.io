@@ -1,4 +1,16 @@
-
+/* odas.github.io — visits and link clicks.
+ *
+ * WHY (2026-08-22): Google Search Console reports GOOGLE SEARCH ONLY. It cannot see
+ * a referral from catadoption.in, from Instagram, or from anywhere else. Links into
+ * this site carry utm_source / utm_campaign, and this file is the far end of them.
+ *
+ * ONE FILE ON PURPOSE, matching catadoption.in's setup: the tool choice lives here
+ * only, so swapping tools later is a one-file edit.
+ *
+ * GoatCounter: no cookies, no personal data, no consent banner, ~3.5KB. It reads
+ * utm_source / utm_campaign off the URL into a Campaigns dashboard with no config.
+ * The site code "odas" is its own GoatCounter site, separate from catadoption's.
+ */
 
 (function () {
   var SITE_CODE = "odas";

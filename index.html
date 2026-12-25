@@ -134,6 +134,17 @@ p, ul { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .stage .shot { transition: none; } }
 
+@media (min-width: 35rem) and (max-height: 30rem) {
+  .phone { --w: calc(50svh - 0.75rem); }
+  .phone .app { zoom: 0.45; }
+  .stage-pin { top: 0.75rem; padding: 0; }
+  .stage .phone { max-width: var(--w); box-shadow: 8px 8px 0 var(--paper-2); }
+}
+@media (min-width: 35rem) and (max-width: 55.99rem) and (max-height: 30rem) {
+  .stop { position: relative; max-width: 34rem; min-height: calc(100svh - 1.5rem); padding-left: calc(50svh + 0.5rem); justify-content: center; }
+  .stop .phone { position: absolute; left: 0; top: 0; width: var(--w); margin: 0; }
+}
+
 
 .behind { border-top: 1.5px solid var(--ink); padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); display: grid; gap: 2.5rem; align-items: center; }
 .behind h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
@@ -160,6 +171,7 @@ p, ul { margin: 0; }
 .also video { width: 100%; aspect-ratio: 16 / 9; background: #1E2024; border: 1.5px solid var(--ink); }
 .also .go { font-family: var(--f-plate); display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; }
 @media (min-width: 56rem) { .also-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+@media (min-width: 35rem) and (max-height: 30rem) { .also video { width: min(100%, calc((100svh - 2rem) * 16 / 9)); } }
 
 
 .close { padding-top: clamp(3rem, 7vw, 5rem); padding-bottom: 2.5rem; }
@@ -182,8 +194,8 @@ p, ul { margin: 0; }
 .ask fieldset button { font-family: var(--f-plate); font-size: 0.98rem; color: var(--ink); background: var(--paper);
   border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.4rem 0.9rem; margin: 0 0.45rem 0.5rem 0; cursor: pointer; }
 .ask fieldset button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.ask .btn { margin-top: 1rem; }
-.ask-share { margin-left: 1rem; font-family: var(--f-plate); font-size: 1rem; background: none; border: 0; padding: 0;
+.ask .btn { margin-top: 1rem; margin-right: 1rem; }
+.ask-share { margin-left: 0; font-family: var(--f-plate); font-size: 1rem; background: none; border: 0; padding: 0;
   color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .ask-copy { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .close .ask-label { margin-top: 0; font-size: 0.98rem; color: var(--ink-soft); }
@@ -236,7 +248,7 @@ p, ul { margin: 0; }
 @media (min-width: 56rem) { .path ol { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
 
 
-@media (max-width: 43.99rem) {
+@media (max-width: 43.99rem), (max-height: 30rem) {
   .open { gap: 1.6rem; padding-top: 0.5rem; }
   .card { transform: rotate(-1.2deg); padding: 1rem 1.1rem 0.9rem; box-shadow: 6px 6px 0 var(--ink); border-left-width: 10px; }
   .card-name { display: none; }
@@ -306,7 +318,7 @@ p, ul { margin: 0; }
     <article class="stop">
       <h3>The website</h3>
       <p>I am not a web developer. I told the AI what I wanted and pushed back when it was wrong. Each change gets the checks a professional web developer would run before it goes live.</p>
-      <p class="fact">21 pages · 3,518 visitors in the month to 16 November 2026.</p>
+      <p class="fact">24 pages · 4,262 visits in the month to 20 December 2026.</p>
       <p class="go"><a href="https://catadoption.in/?utm_source=odas&amp;utm_medium=profile&amp;utm_campaign=catadoption">Open catadoption.in</a></p>
       <div class="phone"><div class="shot"><img src="assets/site-home.jpg" alt="The catadoption.in home page on a phone: two kittens in a cat tree under the words Pune's indie cats, one person away from home."></div></div>
     </article>
@@ -314,7 +326,7 @@ p, ul { margin: 0; }
     <article class="stop">
       <h3>The cats looking for homes</h3>
       <p>Every cat here is real. Rescuers send photos and details on Instagram, the AI turns them into this page, and I decide which cats go up.</p>
-      <p class="fact">On 12 November 2026: 34 cats looking for a home.</p>
+      <p class="fact">On 21 December 2026: 27 cats looking for a home.</p>
       <p class="go"><a href="https://catadoption.in/adoptable.html?utm_source=odas&amp;utm_medium=profile&amp;utm_campaign=catadoption">Open the page</a></p>
       <div class="phone"><div class="shot"><img src="assets/site-board.jpg" alt="The cats looking for homes page on a phone, with photos of kittens." loading="lazy"></div></div>
     </article>
@@ -329,7 +341,7 @@ p, ul { margin: 0; }
     <article class="stop">
       <h3>Instagram</h3>
       <p>Photo posts made from the same facts as the website, so a post and the site agree about a cat.</p>
-      <p class="fact">1,260 followers on 13 November 2026.</p>
+      <p class="fact">1,344 followers on 21 December 2026.</p>
       <p class="go"><a href="https://www.instagram.com/catadoption_pune/">Open Instagram</a></p>
       <div class="phone"><div class="shot">
         <div class="app">
@@ -388,7 +400,7 @@ p, ul { margin: 0; }
     <span class="kicker k-ai">AI</span>
     <h3>Teaching AI a job nobody wrote down</h3>
     <p>There was no manual for judging a rescuer's message, so I taught the AI from my own decisions. It reads each new message and writes down its guess of what I will decide. Then I decide, and we count how often it was right. Its guess is never the decision.</p>
-    <p class="fact">2,828 Instagram conversations by 10 November 2026.</p>
+    <p class="fact">3,053 Instagram conversations by 20 December 2026.</p>
   </div>
   <div class="flow" role="img" aria-label="How a message becomes a page: messages arrive, the AI reads them and guesses my decision, I decide, and the page goes public. Below, 30 of 37 dots are filled, for the guesses that matched my decision on 5 October 2026.">
     <div class="flow-box">Messages arrive<small>from rescuers, on Instagram</small></div>
@@ -429,7 +441,7 @@ p, ul { margin: 0; }
       <p>It was rated Gold, the top 5–10% of 3,500 submissions, at the 2026 Kanz AI hackathon. Built solo.</p>
       <p class="go"><a href="https://ka.nz/ai/orpitadas">Open the Kanz page</a><a href="https://github.com/odas/noetone-batch">Open the code</a></p>
     </div>
-    <video controls playsinline preload="metadata" src="https://oclvdlvvdrtebkapjdek.supabase.co/functions/v1/media-proxy/orpita-das-1784607161771/demo-video-1784607161775.mp4" aria-label="A two-minute demo of Noëtone turning a scanned page into audio."></video>
+    <video controls playsinline preload="metadata" src="https://fiouuagqjfsvxrbkaiaq.supabase.co/functions/v1/media-proxy/orpita-das-1784607161771/demo-video-1784607161775.mp4" aria-label="A two-minute demo of Noëtone turning a scanned page into audio."></video>
   </div>
 </section>
 
